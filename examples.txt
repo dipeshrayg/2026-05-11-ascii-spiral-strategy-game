@@ -1,0 +1,198 @@
+### ASCII Spiral Strategy Game: Example Scenarios
+
+Below are some sample game scenarios to demonstrate the gameplay mechanics, user commands, and how the game state evolves after each turn.
+
+---
+
+#### Example 1: Basic Movement
+
+**Initial Map:**
+```
+.....
+..R..
+..P..
+...R.
+.....
+```
+
+**Turn 1:**
+Command: `move up`
+
+**New Map:**
+```
+.....
+..P..
+..R..
+...R.
+.....
+```
+
+**Log:**
+- Moved up.
+
+---
+
+**Turn 2:**
+Command: `move left`
+
+**New Map:**
+```
+.....
+.P...
+..R..
+...R.
+.....
+```
+
+**Log:**
+- Moved left.
+
+---
+
+#### Example 2: Gathering Resources
+
+**Initial Map:**
+```
+.....
+..R..
+..P..
+...R.
+.....
+```
+
+**Resources:** 5
+
+**Turn 1:**
+Command: `gather`
+
+**New Map:**
+```
+.....
+.....
+..P..
+...R.
+.....
+```
+
+**Log:**
+- Gathered 1 resource.
+- Current resources: 6.
+
+---
+
+#### Example 3: Combining Commands
+
+**Initial Map:**
+```
+.....
+..P..
+R....
+...R.
+.....
+```
+
+**Resources:** 5
+
+**Turn 1:**
+Command: `move left gather`
+
+**New Map:**
+```
+.....
+.P....
+.....
+...R.
+.....
+```
+
+**Log:**
+- Moved left.
+- Gathered 1 resource.
+- Current resources: 6.
+
+---
+
+#### Example 4: Reaching an Empty Tile
+
+**Initial Map:**
+```
+.....
+..R..
+..P..
+...R.
+.....
+```
+
+**Resources:** 5
+
+**Turn 1:**
+Command: `move down`
+
+**New Map:**
+```
+.....
+..R..
+.....
+..P..
+.....
+```
+
+**Log:**
+- Moved down.
+- No resources to gather.
+
+---
+
+#### Example 5: Reaching Game Over
+
+**Initial Map:**
+```
+.....
+..R..
+..P..
+...R.
+.....
+```
+
+**Resources:** 1
+**Turn Limit:** 2
+
+**Turn 1:**
+Command: `move down`
+
+**New Map:**
+```
+.....
+..R..
+.....
+..P..
+.....
+```
+
+**Log:**
+- Moved down.
+- No resources to gather.
+- Remaining resources: 0.
+- Warning: Low resources!
+
+---
+
+**Turn 2:**
+Command: `end turn`
+
+**New Map:**
+```
+.....
+..R..
+.....
+..P..
+.....
+```
+
+**Log:**
+- Turn ended.
+- Game over! You have run out of resources.
+
+---
+
+These examples showcase the key gameplay mechanics of the ASCII Spiral Strategy Game, including movement, resource gathering, and the consequences of running out of resources.

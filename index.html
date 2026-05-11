@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Spiral Strategy Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <h1>ASCII Spiral Strategy Game</h1>
+        <div id="game-instructions">
+            <p>Welcome to the ASCII Spiral Strategy Game! Use your wits and commands to navigate the game world and manage your resources wisely.</p>
+            <p>Type a command in the input box and click 'Submit' to play your turn. Examples include: <code>move up</code>, <code>gather resources</code>, or <code>end turn</code>.</p>
+        </div>
+        <div id="ascii-game">
+            <pre id="ascii-map">Loading game...</pre>
+        </div>
+        <div id="controls">
+            <input type="text" id="command-input" placeholder="Enter your command..." aria-label="Command Input"/>
+            <button id="submit" aria-label="Submit Command">Submit</button>
+            <input type="range" id="resource-slider" min="0" max="10" value="5" aria-label="Resource Slider"/>
+            <button id="restart" aria-label="Restart Game">Restart Game</button>
+        </div>
+        <div id="game-log">
+            <h2>Game Log</h2>
+            <div id="log-messages"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const commandInput = document.getElementById('command-input');
+            const submitButton = document.getElementById('submit');
+            const asciiMap = document.getElementById('ascii-map');
+            const logMessages = document.getElementById('log-messages');
+            const restartButton = document.getElementById('restart');
+            const resourceSlider = document.getElementById('resource-slider');
+
+            function renderGameState(asciiState, log) {
+                if (asciiState) {
+                    asciiMap.textContent = asciiState;
+                }
+                if (log) {
+                    const logEntry = document.createElement('div');
+                    logEntry.textContent = log;
+                    logMessages.appendChild(logEntry);
+                    logMessages.scrollTop = logMessages.scrollHeight; // Auto-scroll to the latest log
+                }
+            }
+
+            function handleCommand() {
+                const command = commandInput.value.trim();
+                if (command) {
+                    window.processCommand(command, renderGameState);
+                    commandInput.value = '';
+                }
+            }
+
+            function handleResourceSliderChange() {
+                const newResourceValue = resourceSlider.value;
+                window.gameState.resources = parseInt(newResourceValue);
+                const logMessage = `Resources adjusted to ${newResourceValue}.`;
+                renderGameState(window.renderASCIIMap(), logMessage);
+            }
+
+            submitButton.addEventListener('click', handleCommand);
+
+            commandInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    handleCommand();
+                }
+            });
+
+            resourceSlider.addEventListener('input', handleResourceSliderChange);
+
+            restartButton.addEventListener('click', () => {
+                // Restart the game logic
+                window.initializeGame(renderGameState);
+            });
+
+            // Initialize the game
+            if (typeof window.initializeGame === 'function') {
+                window.initializeGame(renderGameState);
+            } else {
+                console.error('Game initialization function not found. Please check game.js.');
+            }
+        });
+    </script>
+</body>
+</html>
